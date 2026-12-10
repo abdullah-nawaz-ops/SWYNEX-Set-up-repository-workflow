@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,All 24 rows pass schema and constraint checks and write to data/processed/validated-output.csv,24 valid rows accepted with 0 errors and output generated at data/processed/validated-output.csv,PASS,docs/evidence/validation-run.log (T01 section)
+T02,Missing or empty input,Pipeline explicitly flags missing duration_seconds in RUN-9001 without silently replacing with 0,Rejected with 1 error: Row 2 (RUN-9001): Missing required field value (no silent replacement),PASS,docs/evidence/validation-run.log (T02 section)
+T03,Constraint violation,Pipeline catches invalid status and negative duration_seconds (-15) in RUN-9002,Rejected with 2 errors: Invalid status 'invalid_state' and duration_seconds=-15 (must be > 0),PASS,docs/evidence/validation-run.log (T03 section)

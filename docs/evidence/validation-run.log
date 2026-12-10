@@ -1,0 +1,13 @@
+=== SWYNEX DELIVERY PIPELINE VALIDATION RUN ===
+
+[T01 - Normal Input] Input: data/raw/practice-data.csv
+Status: PASS (Accepted) | Valid Rows: 24 | Errors: 0
+
+[T02 - Missing/Empty Input] Input: data/raw/synthetic-missing-input.csv
+Status: REJECTED (Caught as Expected) | Valid Rows: 0 | Errors: 1
+  -> Row 2 (RUN-9001): Missing required field value (no silent replacement).
+
+[T03 - Constraint Violation] Input: data/raw/synthetic-constraint-violation.csv
+Status: REJECTED (Caught as Expected) | Valid Rows: 0 | Errors: 2
+  -> Row 2 (RUN-9002): Invalid status 'invalid_state'.
+  -> Row 2 (RUN-9002): Constraint violation duration_seconds=-15 (must be > 0).
